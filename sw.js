@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundial2026-v4';
+const CACHE_NAME = 'mundial2026-v5';
 const ASSETS = [
   '/MUNDIAL-2026/',
   '/MUNDIAL-2026/index.html',
@@ -15,7 +15,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('mundial2026-') && k !== CACHE_NAME).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();

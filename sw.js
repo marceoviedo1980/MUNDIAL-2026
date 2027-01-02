@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundial2026-v9';
+const CACHE_NAME = 'mundial2026-v10';
 const ASSETS = [
   '/MUNDIAL-2026/',
   '/MUNDIAL-2026/index.html',

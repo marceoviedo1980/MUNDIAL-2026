@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundial2026-v10';
+const CACHE_NAME = 'mundial2026-v11';
 const ASSETS = [
   '/MUNDIAL-2026/',
   '/MUNDIAL-2026/index.html',
@@ -7,7 +7,7 @@ const ASSETS = [
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))
+    caches.open(CACHE_NAME).then(c => c.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
